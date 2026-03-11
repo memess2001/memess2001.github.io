@@ -251,39 +251,6 @@ em {
   filter: blur(1.5px);
 }
 
-/* Jellyfish bioluminescent overlay */
-.hero-jellyfish {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(50vw, 360px);
-  height: auto;
-  z-index: 0;
-  animation: jf-float 8s ease-in-out infinite;
-}
-
-.hero-jellyfish svg {
-  width: 100%;
-  height: auto;
-}
-
-.jf-tentacle {
-  animation: jf-sway 6s ease-in-out infinite;
-}
-
-.jf-tentacle:nth-child(odd) { animation-delay: -1s; animation-duration: 7s; }
-.jf-tentacle:nth-child(3n)  { animation-delay: -2.5s; animation-duration: 5.5s; }
-
-@keyframes jf-float {
-  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
-  50%      { transform: translate(-50%, -50%) translateY(-8px); }
-}
-
-@keyframes jf-sway {
-  0%, 100% { d: path(attr(d)); }
-}
-
 .hero-content {
   position: relative;
   z-index: 1;
@@ -455,6 +422,54 @@ em {
 }
 
 /* ================================================================
+   MOTIF STRIP — Five research themes
+   ================================================================ */
+.motif-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.motif {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0;
+}
+
+.motif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.motif[data-cat="metacognition"] .motif-dot { background: var(--cat-metacognition); }
+.motif[data-cat="alife"]         .motif-dot { background: var(--cat-alife); }
+.motif[data-cat="consciousness"] .motif-dot { background: var(--cat-consciousness); }
+.motif[data-cat="minimal"]       .motif-dot { background: var(--cat-minimal); }
+.motif[data-cat="collective"]    .motif-dot { background: var(--cat-collective); }
+
+.motif-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-normal);
+}
+
+.motif-desc {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ================================================================
    RESEARCH VISION — PROJECT CARD GRID
    ================================================================ */
 .project-grid {
@@ -610,23 +625,6 @@ em {
 .cv-entry a {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-}
-
-/* Skills tags */
-.skills-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-}
-
-.skill-tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--signal-blue);
-  border: 1px solid rgba(74, 125, 181, 0.2);
-  padding: 2px 8px;
-  border-radius: 2px;
 }
 
 .cv-languages {

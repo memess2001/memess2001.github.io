@@ -48,33 +48,6 @@
         <polygon points="980,560 1080,520 1100,700 960,680" fill="#c4a878"/>
       </g>
     </svg>
-    <!-- Jellyfish-like bioluminescent overlay -->
-    <div class="hero-jellyfish" aria-hidden="true">
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <radialGradient id="jf-body" cx="50%" cy="35%" r="45%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-            <stop offset="60%" stop-color="#ffffff" stop-opacity="0.06"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="jf-core" cx="50%" cy="40%" r="25%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <ellipse cx="200" cy="160" rx="130" ry="100" fill="url(#jf-body)"/>
-        <ellipse cx="200" cy="150" rx="70" ry="55" fill="url(#jf-core)"/>
-        <g stroke="#ffffff" stroke-opacity="0.08" fill="none" stroke-width="1.5">
-          <path d="M130,220 Q120,320 100,420" class="jf-tentacle"/>
-          <path d="M155,230 Q150,340 140,440" class="jf-tentacle"/>
-          <path d="M180,240 Q185,350 175,460" class="jf-tentacle"/>
-          <path d="M200,245 Q200,360 200,470" class="jf-tentacle"/>
-          <path d="M220,240 Q215,350 225,460" class="jf-tentacle"/>
-          <path d="M245,230 Q250,340 260,440" class="jf-tentacle"/>
-          <path d="M270,220 Q280,320 300,420" class="jf-tentacle"/>
-        </g>
-      </svg>
-    </div>
     <div class="container hero-content">
       <p class="terminal-label reveal">researcher / rl agent metacognition</p>
       <h1 class="hero-name reveal">Hong Zhe</h1>
@@ -98,41 +71,43 @@
     </div>
   </section>
 
-  <!-- ============ FEATURED WORK ============ -->
-  <section id="featured">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-number">[02]</span>
-        <h2 class="section-title">Featured Work</h2>
-      </div>
-
-      <article class="featured-paper reveal">
-        <div class="featured-meta">
-          <span class="badge-published">published</span>
-          <span class="terminal-label">arXiv:2603.08455</span>
-        </div>
-        <h3 class="featured-title">The Boiling Frog Threshold</h3>
-        <p class="featured-subtitle">Criticality and Blindness in World Model-Based Anomaly Detection Under Gradual Drift</p>
-        <p class="featured-desc">A PPO agent equipped with a learned world model monitors its own prediction error while its observations are slowly corrupted. A sharp phase transition emerges: below a critical drift rate, the agent permanently adapts to corrupted reality &mdash; it stays asleep. Above it, detection is abrupt &mdash; it wakes up. Sinusoidal drift is universally invisible across all detector families, revealing a fundamental limit of prediction-error-based self-monitoring.</p>
-        <div class="featured-figure">
-          <img src="assets/fig_sigmoid_main.png"
-               alt="Detection rate vs. drift intensity showing sharp sigmoid threshold across four MuJoCo environments"
-               loading="lazy" width="800" height="400">
-          <figcaption class="figure-caption">Detection rate vs. drift intensity across four MuJoCo environments. The sigmoid transition is universal.</figcaption>
-        </div>
-        <a href="https://arxiv.org/abs/2603.08455" class="btn-primary" target="_blank" rel="noopener">Read on arXiv &rarr;</a>
-      </article>
-    </div>
-  </section>
-
   <!-- ============ RESEARCH VISION ============ -->
   <section id="research">
     <div class="container container--wide">
       <div class="section-header reveal">
-        <span class="section-number">[03]</span>
+        <span class="section-number">[02]</span>
         <h2 class="section-title">Research Vision</h2>
       </div>
-      <p class="section-intro reveal">23 ongoing and planned projects exploring the computational boundaries of awareness, life, and self-monitoring in artificial systems.</p>
+      <p class="section-intro reveal">24 ongoing and planned projects exploring the computational boundaries of awareness, life, and self-monitoring in artificial systems.</p>
+
+      <!-- Five Motifs -->
+      <div class="motif-strip reveal">
+        <div class="motif" data-cat="metacognition">
+          <span class="motif-dot"></span>
+          <span class="motif-name">Metacognition</span>
+          <span class="motif-desc">self-monitoring &amp; doubt</span>
+        </div>
+        <div class="motif" data-cat="alife">
+          <span class="motif-dot"></span>
+          <span class="motif-name">Artificial Life</span>
+          <span class="motif-desc">emergence &amp; boundaries</span>
+        </div>
+        <div class="motif" data-cat="consciousness">
+          <span class="motif-dot"></span>
+          <span class="motif-name">Consciousness</span>
+          <span class="motif-desc">qualia &amp; geometry</span>
+        </div>
+        <div class="motif" data-cat="minimal">
+          <span class="motif-dot"></span>
+          <span class="motif-name">Minimal Systems</span>
+          <span class="motif-desc">scaling &amp; limits</span>
+        </div>
+        <div class="motif" data-cat="collective">
+          <span class="motif-dot"></span>
+          <span class="motif-name">Collective Mind</span>
+          <span class="motif-desc">networks &amp; identity</span>
+        </div>
+      </div>
 
       <div class="project-grid">
 
@@ -256,6 +231,13 @@
         </div>
 
         <div class="project-card reveal" data-cat="collective">
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="24" y1="6" x2="24" y2="42" stroke="currentColor" stroke-width="0.6"/><line x1="6" y1="24" x2="42" y2="24" stroke="currentColor" stroke-width="0.6"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="0.8" fill="none"/><path d="M16 16 L32 32" stroke="currentColor" stroke-width="0.4"/><path d="M32 16 L16 32" stroke="currentColor" stroke-width="0.4"/><circle cx="24" cy="24" r="2" fill="currentColor" opacity="0.35"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#18</span><span class="project-cat">collective</span></div>
+          <div class="project-title">Computational Theodicy</div>
+          <div class="project-question">What is the computational complexity of saving the world? When is it impossible even for God?</div>
+        </div>
+
+        <div class="project-card reveal" data-cat="collective">
           <div class="card-sigil"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="15" y="15" width="18" height="18" stroke="currentColor" stroke-width="0.9" fill="none"/><rect x="20" y="20" width="8" height="8" stroke="currentColor" stroke-width="0.6" fill="currentColor" fill-opacity="0.1"/><line x1="10" y1="10" x2="20" y2="20" stroke="currentColor" stroke-width="0.4"/><line x1="38" y1="10" x2="28" y2="20" stroke="currentColor" stroke-width="0.4"/><line x1="10" y1="38" x2="20" y2="28" stroke="currentColor" stroke-width="0.4"/><line x1="38" y1="38" x2="28" y2="28" stroke="currentColor" stroke-width="0.4"/></svg></div>
           <div class="project-card-meta"><span class="project-number">#19</span><span class="project-cat">collective</span></div>
           <div class="project-title">Maniac: Crossing Between Layers</div>
@@ -301,6 +283,33 @@
     </div>
   </section>
 
+  <!-- ============ FEATURED WORK ============ -->
+  <section id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">[03]</span>
+        <h2 class="section-title">Featured Work</h2>
+      </div>
+
+      <article class="featured-paper reveal">
+        <div class="featured-meta">
+          <span class="badge-published">published</span>
+          <span class="terminal-label">arXiv:2603.08455</span>
+        </div>
+        <h3 class="featured-title">The Boiling Frog Threshold</h3>
+        <p class="featured-subtitle">Criticality and Blindness in World Model-Based Anomaly Detection Under Gradual Drift</p>
+        <p class="featured-desc">A PPO agent equipped with a learned world model monitors its own prediction error while its observations are slowly corrupted. A sharp phase transition emerges: below a critical drift rate, the agent permanently adapts to corrupted reality &mdash; it stays asleep. Above it, detection is abrupt &mdash; it wakes up. Sinusoidal drift is universally invisible across all detector families, revealing a fundamental limit of prediction-error-based self-monitoring.</p>
+        <div class="featured-figure">
+          <img src="assets/fig_sigmoid_main.png"
+               alt="Detection rate vs. drift intensity showing sharp sigmoid threshold across four MuJoCo environments"
+               loading="lazy" width="800" height="400">
+          <figcaption class="figure-caption">Detection rate vs. drift intensity across four MuJoCo environments. The sigmoid transition is universal.</figcaption>
+        </div>
+        <a href="https://arxiv.org/abs/2603.08455" class="btn-primary" target="_blank" rel="noopener">Read on arXiv &rarr;</a>
+      </article>
+    </div>
+  </section>
+
   <!-- ============ CV & PUBLICATIONS ============ -->
   <section id="cv">
     <div class="container">
@@ -324,10 +333,14 @@
           <div><strong>B.A. English Language</strong> &mdash; Zhejiang University <span class="cv-note">Waseda Exchange 2018&ndash;19</span></div>
         </div>
 
-        <h3 class="cv-subhead">Publications</h3>
+        <h3 class="cv-subhead">Papers</h3>
         <div class="cv-entry">
           <span class="cv-year">2026</span>
           <div><strong>The Boiling Frog Threshold: Criticality and Blindness in World Model-Based Anomaly Detection Under Gradual Drift.</strong> Hong Zhe. <em>arXiv:2603.08455</em>. <a href="https://arxiv.org/abs/2603.08455" target="_blank" rel="noopener">[pdf]</a></div>
+        </div>
+        <div class="cv-entry">
+          <span class="cv-year">2025</span>
+          <div><strong>Personalized Risk Evaluation and secondary Vascular EveNT prevention with A Genomics-AI Network (PREVENT-AGAIN).</strong></div>
         </div>
         <div class="cv-entry">
           <span class="cv-year">2020</span>
@@ -340,19 +353,6 @@
         <div class="cv-entry">
           <span class="cv-year">2019</span>
           <div>The bacterial diversity in infected tissue pus of an East Asian finless porpoise. <em>African Journal of Microbiology Research</em>.</div>
-        </div>
-
-        <h3 class="cv-subhead">Skills</h3>
-        <div class="skills-row">
-          <span class="skill-tag">PyTorch</span>
-          <span class="skill-tag">Stable-Baselines3</span>
-          <span class="skill-tag">MuJoCo</span>
-          <span class="skill-tag">PPO</span>
-          <span class="skill-tag">World Models</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">R</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Git</span>
         </div>
 
         <p class="cv-languages">Languages: Chinese (native), English (fluent), Japanese (basic)</p>

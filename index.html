@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hong Zhe | Emergent Metacognition in RL Agents</title>
+  <meta name="description" content="Research on emergent metacognition in reinforcement learning agents. Studying criticality thresholds in world model-based anomaly detection.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hong Zhe | Research">
+  <meta property="og:description" content="Emergent metacognition in RL agents. The Boiling Frog Threshold.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <p class="terminal-label reveal">researcher / rl agent metacognition</p>
+      <h1 class="hero-name reveal">Hong Zhe</h1>
+      <p class="hero-tagline word-reveal reveal">When an agent's model of reality breaks, can it notice?</p>
+    </div>
+    <div class="hero-scroll-hint">
+      <span class="hero-scroll-text">scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">[01]</span>
+        <h2 class="section-title">About</h2>
+      </div>
+      <div class="about-content reveal">
+        <p>I study emergent metacognition in reinforcement learning agents &mdash; whether systems that learn models of their world can also learn to doubt those models. My path from linguistics (Zhejiang University) through data science (CityU Hong Kong) to precision health (NUS) taught me that the most interesting questions live between disciplines. I am currently seeking a PhD position in Tokyo to pursue computational approaches to consciousness, self-awareness, and the boundaries of life.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED WORK ============ -->
+  <section id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">[02]</span>
+        <h2 class="section-title">Featured Work</h2>
+      </div>
+
+      <article class="featured-paper reveal">
+        <div class="featured-meta">
+          <span class="badge-published">published</span>
+          <span class="terminal-label">arXiv:2603.08455</span>
+        </div>
+        <h3 class="featured-title">The Boiling Frog Threshold</h3>
+        <p class="featured-subtitle">Criticality and Blindness in World Model-Based Anomaly Detection Under Gradual Drift</p>
+        <p class="featured-desc">A PPO agent equipped with a learned world model monitors its own prediction error while its observations are slowly corrupted. A sharp phase transition emerges: below a critical drift rate, the agent permanently adapts to corrupted reality &mdash; it stays asleep. Above it, detection is abrupt &mdash; it wakes up. Sinusoidal drift is universally invisible across all detector families, revealing a fundamental limit of prediction-error-based self-monitoring.</p>
+        <div class="featured-figure">
+          <img src="assets/fig_sigmoid_main.png"
+               alt="Detection rate vs. drift intensity showing sharp sigmoid threshold across four MuJoCo environments"
+               loading="lazy" width="800" height="400">
+          <figcaption class="figure-caption">Detection rate vs. drift intensity across four MuJoCo environments. The sigmoid transition is universal.</figcaption>
+        </div>
+        <a href="https://arxiv.org/abs/2603.08455" class="btn-primary" target="_blank" rel="noopener">Read on arXiv &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH VISION ============ -->
+  <section id="research">
+    <div class="container container--wide">
+      <div class="section-header reveal">
+        <span class="section-number">[03]</span>
+        <h2 class="section-title">Research Vision</h2>
+      </div>
+      <p class="section-intro reveal">25 ongoing and planned projects exploring the computational boundaries of awareness, life, and self-monitoring in artificial systems.</p>
+
+      <div class="project-grid">
+
+        <!-- GRTA — Published -->
+        <div class="project-card reveal" data-cat="metacognition">
+          <div class="project-card-meta">
+            <span class="project-number">B</span>
+            <span class="project-cat">metacognition</span>
+          </div>
+          <div class="project-title">The Boiling Frog Threshold <span class="badge-published">published</span></div>
+          <div class="project-question">When does an RL agent realize its reality has been corrupted?</div>
+        </div>
+
+        <!-- #01 -->
+        <div class="project-card reveal" data-cat="metacognition">
+          <div class="project-card-meta">
+            <span class="project-number">#01</span>
+            <span class="project-cat">metacognition</span>
+          </div>
+          <div class="project-title">Emergent Self-Awareness</div>
+          <div class="project-question">Under what conditions does an agent spontaneously begin to model itself?</div>
+        </div>
+
+        <!-- #02 -->
+        <div class="project-card reveal" data-cat="alife">
+          <div class="project-card-meta">
+            <span class="project-number">#02</span>
+            <span class="project-cat">artificial life</span>
+          </div>
+          <div class="project-title">The Autonomy Spectrum</div>
+          <div class="project-question">Can autonomy be measured continuously, from autocatalytic sets to goal-directed agents?</div>
+        </div>
+
+        <!-- #03 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#03</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">The Dissolution of Individuals</div>
+          <div class="project-question">In a multi-agent system, who is the cognitive subject? Are boundaries fluid?</div>
+        </div>
+
+        <!-- #04 -->
+        <div class="project-card reveal" data-cat="metacognition">
+          <div class="project-card-meta">
+            <span class="project-number">#04</span>
+            <span class="project-cat">metacognition</span>
+          </div>
+          <div class="project-title">Geometric Signatures of Metacognition</div>
+          <div class="project-question">Does the emergence of self-monitoring create a detectable fold in the representation manifold?</div>
+        </div>
+
+        <!-- #05 -->
+        <div class="project-card reveal" data-cat="alife">
+          <div class="project-card-meta">
+            <span class="project-number">#05</span>
+            <span class="project-cat">artificial life</span>
+          </div>
+          <div class="project-title">Topological Phase Transitions in Emergence</div>
+          <div class="project-question">Is emergence a continuous process or a topological phase transition?</div>
+        </div>
+
+        <!-- #06 -->
+        <div class="project-card reveal" data-cat="alife">
+          <div class="project-card-meta">
+            <span class="project-number">#06</span>
+            <span class="project-cat">artificial life</span>
+          </div>
+          <div class="project-title">The Geometric Definition of Life</div>
+          <div class="project-question">What is the topological difference between alive and dead in phase space?</div>
+        </div>
+
+        <!-- #07 -->
+        <div class="project-card reveal" data-cat="consciousness">
+          <div class="project-card-meta">
+            <span class="project-number">#07</span>
+            <span class="project-cat">consciousness</span>
+          </div>
+          <div class="project-title">Fisher Information Geometry of Cognitive Boundaries</div>
+          <div class="project-question">What does a unified cognitive agent look like on a statistical manifold?</div>
+        </div>
+
+        <!-- #08 -->
+        <div class="project-card reveal" data-cat="minimal">
+          <div class="project-card-meta">
+            <span class="project-number">#08</span>
+            <span class="project-cat">minimal systems</span>
+          </div>
+          <div class="project-title">The Fiber Bundle Structure of Agency</div>
+          <div class="project-question">Can autonomy be defined as holonomy in a fiber bundle over behavior space?</div>
+        </div>
+
+        <!-- #09 -->
+        <div class="project-card reveal" data-cat="alife">
+          <div class="project-card-meta">
+            <span class="project-number">#09</span>
+            <span class="project-cat">artificial life</span>
+          </div>
+          <div class="project-title">The Algorithmic Life Band</div>
+          <div class="project-question">Do living entities occupy a specific band of Kolmogorov complexity?</div>
+        </div>
+
+        <!-- #10 -->
+        <div class="project-card reveal" data-cat="minimal">
+          <div class="project-card-meta">
+            <span class="project-number">#10</span>
+            <span class="project-cat">minimal systems</span>
+          </div>
+          <div class="project-title">The Emergence of Stupidity</div>
+          <div class="project-question">When you systematically scale down, which capabilities anomalously persist or even strengthen?</div>
+        </div>
+
+        <!-- #11 -->
+        <div class="project-card reveal" data-cat="metacognition">
+          <div class="project-card-meta">
+            <span class="project-number">#11</span>
+            <span class="project-cat">metacognition</span>
+          </div>
+          <div class="project-title">Prediction Error Geometry</div>
+          <div class="project-question">Does the topology of internal representations limit the horizon of prediction?</div>
+        </div>
+
+        <!-- #12 -->
+        <div class="project-card reveal" data-cat="metacognition">
+          <div class="project-card-meta">
+            <span class="project-number">#12</span>
+            <span class="project-cat">metacognition</span>
+          </div>
+          <div class="project-title">The Doomsday Probability Machine</div>
+          <div class="project-question">Can a system detect the meta-signal that its own predictions are failing?</div>
+        </div>
+
+        <!-- #13 -->
+        <div class="project-card reveal" data-cat="metacognition">
+          <div class="project-card-meta">
+            <span class="project-number">#13</span>
+            <span class="project-cat">metacognition</span>
+          </div>
+          <div class="project-title">A Computational Theory of Subjective Time</div>
+          <div class="project-question">What is the relationship between information processing density and subjective time?</div>
+        </div>
+
+        <!-- #14 -->
+        <div class="project-card reveal" data-cat="consciousness">
+          <div class="project-card-meta">
+            <span class="project-number">#14</span>
+            <span class="project-cat">consciousness</span>
+          </div>
+          <div class="project-title">Color Qualia as a Metacognitive Litmus Test</div>
+          <div class="project-question">Can two agents with different internal color encodings discover that their experiences differ?</div>
+        </div>
+
+        <!-- #15 -->
+        <div class="project-card reveal" data-cat="minimal">
+          <div class="project-card-meta">
+            <span class="project-number">#15</span>
+            <span class="project-cat">minimal systems</span>
+          </div>
+          <div class="project-title">Undecidable Environments</div>
+          <div class="project-question">How does an agent survive in a world whose rules are provably unknowable?</div>
+        </div>
+
+        <!-- #16 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#16</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">The Lain Theorem</div>
+          <div class="project-question">When the physical and information layers decouple, how do the boundaries of a cognitive agent change?</div>
+        </div>
+
+        <!-- #17 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#17</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">The Thermodynamic Cost of Digital Immortality</div>
+          <div class="project-question">Can consciousness be losslessly migrated? Is topological loss inevitable?</div>
+        </div>
+
+        <!-- #18 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#18</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">Computational Theodicy</div>
+          <div class="project-question">What is the computational complexity of saving the world? When is it impossible even for God?</div>
+        </div>
+
+        <!-- #19 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#19</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">Maniac: Crossing Between Layers</div>
+          <div class="project-question">What internal invariants let an agent maintain identity across nested simulations?</div>
+        </div>
+
+        <!-- #20 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#20</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">Phase Transitions of the Network God</div>
+          <div class="project-question">Under what conditions does distributed consciousness unify, and when does it fragment?</div>
+        </div>
+
+        <!-- #21 -->
+        <div class="project-card reveal" data-cat="collective">
+          <div class="project-card-meta">
+            <span class="project-number">#21</span>
+            <span class="project-cat">collective</span>
+          </div>
+          <div class="project-title">Simulated Millennia</div>
+          <div class="project-question">When time is compressed, what information must be lost? How many generations does culture need?</div>
+        </div>
+
+        <!-- #22 -->
+        <div class="project-card reveal" data-cat="consciousness">
+          <div class="project-card-meta">
+            <span class="project-number">#22</span>
+            <span class="project-cat">consciousness</span>
+          </div>
+          <div class="project-title">Qualia Spectrography</div>
+          <div class="project-question">Do different survival pressures induce different Riemannian geometries in color space?</div>
+        </div>
+
+        <!-- #23 -->
+        <div class="project-card reveal" data-cat="consciousness">
+          <div class="project-card-meta">
+            <span class="project-number">#23</span>
+            <span class="project-cat">consciousness</span>
+          </div>
+          <div class="project-title">The Multiple Realizability Experiment</div>
+          <div class="project-question">Does the same functional state produce the same internal geometry across radically different architectures?</div>
+        </div>
+
+        <!-- #24 -->
+        <div class="project-card reveal" data-cat="alife">
+          <div class="project-card-meta">
+            <span class="project-number">#24</span>
+            <span class="project-cat">artificial life</span>
+          </div>
+          <div class="project-title">Geometric Lenia</div>
+          <div class="project-question">How does the geometry of space shape the life that emerges within it?</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CV & PUBLICATIONS ============ -->
+  <section id="cv">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">[04]</span>
+        <h2 class="section-title">Background</h2>
+      </div>
+
+      <div class="cv-content reveal">
+        <h3 class="cv-subhead">Education</h3>
+        <div class="cv-entry">
+          <span class="cv-year">2024&ndash;26</span>
+          <div><strong>M.Sc. Precision Health and Medicine</strong> &mdash; National University of Singapore <span class="cv-note">Full Scholarship</span></div>
+        </div>
+        <div class="cv-entry">
+          <span class="cv-year">2020&ndash;21</span>
+          <div><strong>M.Sc. Data Science</strong> &mdash; City University of Hong Kong</div>
+        </div>
+        <div class="cv-entry">
+          <span class="cv-year">2015&ndash;19</span>
+          <div><strong>B.A. English Language</strong> &mdash; Zhejiang University <span class="cv-note">Waseda Exchange 2018&ndash;19</span></div>
+        </div>
+
+        <h3 class="cv-subhead">Publications</h3>
+        <div class="cv-entry">
+          <span class="cv-year">2026</span>
+          <div><strong>The Boiling Frog Threshold: Criticality and Blindness in World Model-Based Anomaly Detection Under Gradual Drift.</strong> Hong Zhe. <em>arXiv:2603.08455</em>. <a href="https://arxiv.org/abs/2603.08455" target="_blank" rel="noopener">[pdf]</a></div>
+        </div>
+        <div class="cv-entry">
+          <span class="cv-year">2020</span>
+          <div>Environmental models for predicting habitat of the Indo-Pacific humpback dolphins in Fujian, China. <em>Aquatic Conservation: Marine and Freshwater Ecosystems</em>, 30(4).</div>
+        </div>
+        <div class="cv-entry">
+          <span class="cv-year">2020</span>
+          <div>The density, ranging pattern and suitable habitat prediction of seabirds in the northern Beibu Gulf, China. <em>Pakistan J. Zool.</em></div>
+        </div>
+        <div class="cv-entry">
+          <span class="cv-year">2019</span>
+          <div>The bacterial diversity in infected tissue pus of an East Asian finless porpoise. <em>African Journal of Microbiology Research</em>.</div>
+        </div>
+
+        <h3 class="cv-subhead">Skills</h3>
+        <div class="skills-row">
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">Stable-Baselines3</span>
+          <span class="skill-tag">MuJoCo</span>
+          <span class="skill-tag">PPO</span>
+          <span class="skill-tag">World Models</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Git</span>
+        </div>
+
+        <p class="cv-languages">Languages: Chinese (native), English (fluent), Japanese (basic)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">[05]</span>
+        <h2 class="section-title">Contact</h2>
+      </div>
+      <div class="contact-content reveal">
+        <p>I am actively seeking PhD opportunities in Tokyo, working at the intersection of reinforcement learning, artificial life, and consciousness. If our research interests overlap, I would welcome the chance to talk.</p>
+        <a href="mailto:e1324318@u.nus.edu" class="contact-email">e1324318@u.nus.edu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Hong Zhe</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

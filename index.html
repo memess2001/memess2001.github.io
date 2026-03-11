@@ -23,10 +23,61 @@
   <!-- ============ HERO ============ -->
   <section id="hero" class="hero">
     <div class="hero-bg"></div>
+    <!-- Colorful geometric background layer -->
+    <svg class="hero-geo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g opacity="0.55">
+        <rect x="80" y="60" width="120" height="180" fill="#4a8fd4" transform="skewX(-12)"/>
+        <polygon points="250,100 350,60 380,200 270,240" fill="#c45a9a"/>
+        <rect x="400" y="30" width="60" height="320" fill="#d4644a"/>
+        <polygon points="520,80 620,80 600,260 500,220" fill="#7a9a6a"/>
+        <rect x="650" y="50" width="140" height="160" fill="#a084c4" transform="skewX(8)"/>
+        <polygon points="850,40 950,120 920,280 830,200" fill="#4a8fd4"/>
+        <rect x="980" y="70" width="80" height="240" fill="#c45a9a" transform="skewY(-5)"/>
+        <polygon points="1050,100 1150,60 1180,220" fill="#d4644a"/>
+        <rect x="60" y="320" width="200" height="100" fill="#c4a878" transform="skewX(10)"/>
+        <polygon points="300,350 420,310 450,460 320,480" fill="#4a8fd4"/>
+        <rect x="480" y="300" width="100" height="200" fill="#c45a9a" transform="skewX(-6)"/>
+        <polygon points="640,340 740,300 760,480 620,500" fill="#7a9a6a"/>
+        <rect x="800" y="320" width="160" height="120" fill="#d4644a" transform="skewY(6)"/>
+        <polygon points="1000,300 1100,360 1060,500 960,440" fill="#a084c4"/>
+        <rect x="100" y="540" width="150" height="140" fill="#7a9a6a" transform="skewX(-8)"/>
+        <polygon points="300,560 400,520 430,680 310,700" fill="#c45a9a"/>
+        <rect x="460" y="550" width="80" height="200" fill="#4a8fd4"/>
+        <polygon points="600,560 720,540 700,720 580,700" fill="#d4644a"/>
+        <rect x="760" y="540" width="180" height="100" fill="#a084c4" transform="skewX(12)"/>
+        <polygon points="980,560 1080,520 1100,700 960,680" fill="#c4a878"/>
+      </g>
+    </svg>
+    <!-- Jellyfish-like bioluminescent overlay -->
+    <div class="hero-jellyfish" aria-hidden="true">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="jf-body" cx="50%" cy="35%" r="45%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+            <stop offset="60%" stop-color="#ffffff" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="jf-core" cx="50%" cy="40%" r="25%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="200" cy="160" rx="130" ry="100" fill="url(#jf-body)"/>
+        <ellipse cx="200" cy="150" rx="70" ry="55" fill="url(#jf-core)"/>
+        <g stroke="#ffffff" stroke-opacity="0.08" fill="none" stroke-width="1.5">
+          <path d="M130,220 Q120,320 100,420" class="jf-tentacle"/>
+          <path d="M155,230 Q150,340 140,440" class="jf-tentacle"/>
+          <path d="M180,240 Q185,350 175,460" class="jf-tentacle"/>
+          <path d="M200,245 Q200,360 200,470" class="jf-tentacle"/>
+          <path d="M220,240 Q215,350 225,460" class="jf-tentacle"/>
+          <path d="M245,230 Q250,340 260,440" class="jf-tentacle"/>
+          <path d="M270,220 Q280,320 300,420" class="jf-tentacle"/>
+        </g>
+      </svg>
+    </div>
     <div class="container hero-content">
       <p class="terminal-label reveal">researcher / rl agent metacognition</p>
       <h1 class="hero-name reveal">Hong Zhe</h1>
-      <p class="hero-tagline word-reveal reveal">When an agent's model of reality breaks, can it notice?</p>
     </div>
     <div class="hero-scroll-hint">
       <span class="hero-scroll-text">scroll</span>
@@ -42,7 +93,7 @@
         <h2 class="section-title">About</h2>
       </div>
       <div class="about-content reveal">
-        <p>I study emergent metacognition in reinforcement learning agents &mdash; whether systems that learn models of their world can also learn to doubt those models. My path from linguistics (Zhejiang University) through data science (CityU Hong Kong) to precision health (NUS) taught me that the most interesting questions live between disciplines. I am currently seeking a PhD position in Tokyo to pursue computational approaches to consciousness, self-awareness, and the boundaries of life.</p>
+        <p>I study emergent metacognition in reinforcement learning agents &mdash; whether systems that learn models of their world can also learn to doubt those models. My path from linguistics (Zhejiang University) through data science (CityU Hong Kong) to precision health (NUS) taught me that the most interesting questions live between disciplines.</p>
       </div>
     </div>
   </section>
@@ -81,256 +132,167 @@
         <span class="section-number">[03]</span>
         <h2 class="section-title">Research Vision</h2>
       </div>
-      <p class="section-intro reveal">25 ongoing and planned projects exploring the computational boundaries of awareness, life, and self-monitoring in artificial systems.</p>
+      <p class="section-intro reveal">23 ongoing and planned projects exploring the computational boundaries of awareness, life, and self-monitoring in artificial systems.</p>
 
       <div class="project-grid">
 
-        <!-- GRTA — Published -->
         <div class="project-card reveal" data-cat="metacognition">
-          <div class="project-card-meta">
-            <span class="project-number">B</span>
-            <span class="project-cat">metacognition</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M10 36C16 36 20 12 28 12S38 12 40 12" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="24" y1="6" x2="24" y2="42" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2"/><circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">B</span><span class="project-cat">metacognition</span></div>
           <div class="project-title">The Boiling Frog Threshold <span class="badge-published">published</span></div>
           <div class="project-question">When does an RL agent realize its reality has been corrupted?</div>
         </div>
 
-        <!-- #01 -->
         <div class="project-card reveal" data-cat="metacognition">
-          <div class="project-card-meta">
-            <span class="project-number">#01</span>
-            <span class="project-cat">metacognition</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="0.8" fill="none"/><line x1="24" y1="4" x2="24" y2="44" stroke="currentColor" stroke-width="0.6"/><circle cx="24" cy="18" r="1.5" fill="currentColor" opacity="0.5"/><circle cx="24" cy="30" r="1.5" fill="currentColor" opacity="0.5"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#01</span><span class="project-cat">metacognition</span></div>
           <div class="project-title">Emergent Self-Awareness</div>
           <div class="project-question">Under what conditions does an agent spontaneously begin to model itself?</div>
         </div>
 
-        <!-- #02 -->
         <div class="project-card reveal" data-cat="alife">
-          <div class="project-card-meta">
-            <span class="project-number">#02</span>
-            <span class="project-cat">artificial life</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><line x1="6" y1="24" x2="42" y2="24" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="24" r="3" stroke="currentColor" stroke-width="0.8" fill="none"/><circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.3"/><circle cx="36" cy="24" r="3" stroke="currentColor" stroke-width="0.8" fill="none"/><polygon points="8,18 14,18 11,14" fill="currentColor" opacity="0.3"/><polygon points="32,18 38,18 35,14" fill="currentColor" opacity="0.3"/><line x1="6" y1="30" x2="42" y2="30" stroke="currentColor" stroke-width="0.4" stroke-dasharray="1 2"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#02</span><span class="project-cat">artificial life</span></div>
           <div class="project-title">The Autonomy Spectrum</div>
           <div class="project-question">Can autonomy be measured continuously, from autocatalytic sets to goal-directed agents?</div>
         </div>
 
-        <!-- #03 -->
         <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#03</span>
-            <span class="project-cat">collective</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><circle cx="16" cy="20" r="4" stroke="currentColor" stroke-width="0.8" fill="none"/><circle cx="32" cy="20" r="4" stroke="currentColor" stroke-width="0.8" fill="none"/><circle cx="24" cy="32" r="4" stroke="currentColor" stroke-width="0.8" fill="none"/><line x1="19" y1="22" x2="29" y2="22" stroke="currentColor" stroke-width="0.5"/><line x1="18" y1="23" x2="22" y2="30" stroke="currentColor" stroke-width="0.5"/><line x1="30" y1="23" x2="26" y2="30" stroke="currentColor" stroke-width="0.5"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#03</span><span class="project-cat">collective</span></div>
           <div class="project-title">The Dissolution of Individuals</div>
           <div class="project-question">In a multi-agent system, who is the cognitive subject? Are boundaries fluid?</div>
         </div>
 
-        <!-- #04 -->
         <div class="project-card reveal" data-cat="metacognition">
-          <div class="project-card-meta">
-            <span class="project-number">#04</span>
-            <span class="project-cat">metacognition</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><path d="M8 36 Q24 36 24 24 Q24 12 40 12" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M8 12 Q24 12 24 24 Q24 36 40 36" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.4"/><line x1="24" y1="8" x2="24" y2="40" stroke="currentColor" stroke-width="0.4" stroke-dasharray="1.5 1.5"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#04</span><span class="project-cat">metacognition</span></div>
           <div class="project-title">Geometric Signatures of Metacognition</div>
           <div class="project-question">Does the emergence of self-monitoring create a detectable fold in the representation manifold?</div>
         </div>
 
-        <!-- #05 -->
         <div class="project-card reveal" data-cat="alife">
-          <div class="project-card-meta">
-            <span class="project-number">#05</span>
-            <span class="project-cat">artificial life</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="18" cy="24" r="12" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="26" y="14" width="14" height="20" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="22" y1="16" x2="28" y2="16" stroke="currentColor" stroke-width="0.6"/><line x1="22" y1="32" x2="28" y2="32" stroke="currentColor" stroke-width="0.6"/><circle cx="18" cy="24" r="2" fill="currentColor" opacity="0.3"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#05</span><span class="project-cat">artificial life</span></div>
           <div class="project-title">Topological Phase Transitions in Emergence</div>
           <div class="project-question">Is emergence a continuous process or a topological phase transition?</div>
         </div>
 
-        <!-- #06 -->
         <div class="project-card reveal" data-cat="alife">
-          <div class="project-card-meta">
-            <span class="project-number">#06</span>
-            <span class="project-cat">artificial life</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="24" y1="8" x2="24" y2="40" stroke="currentColor" stroke-width="0.8"/><path d="M12 16 A14 14 0 0 1 24 10" stroke="currentColor" stroke-width="0.5" fill="none"/><path d="M36 32 A14 14 0 0 1 24 38" stroke="currentColor" stroke-width="0.5" fill="none"/><circle cx="18" cy="24" r="2" fill="currentColor" opacity="0.25"/><circle cx="30" cy="24" r="2" stroke="currentColor" stroke-width="0.6" fill="none"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#06</span><span class="project-cat">artificial life</span></div>
           <div class="project-title">The Geometric Definition of Life</div>
           <div class="project-question">What is the topological difference between alive and dead in phase space?</div>
         </div>
 
-        <!-- #07 -->
         <div class="project-card reveal" data-cat="consciousness">
-          <div class="project-card-meta">
-            <span class="project-number">#07</span>
-            <span class="project-cat">consciousness</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><path d="M8 38 Q16 10 24 24 Q32 38 40 10" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="16" cy="20" r="2" fill="currentColor" opacity="0.3"/><circle cx="32" cy="28" r="2" fill="currentColor" opacity="0.3"/><circle cx="24" cy="24" r="2" fill="currentColor" opacity="0.3"/><line x1="8" y1="24" x2="40" y2="24" stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 2"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#07</span><span class="project-cat">consciousness</span></div>
           <div class="project-title">Fisher Information Geometry of Cognitive Boundaries</div>
           <div class="project-question">What does a unified cognitive agent look like on a statistical manifold?</div>
         </div>
 
-        <!-- #08 -->
         <div class="project-card reveal" data-cat="minimal">
-          <div class="project-card-meta">
-            <span class="project-number">#08</span>
-            <span class="project-cat">minimal systems</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="38" rx="14" ry="4" stroke="currentColor" stroke-width="1" fill="none"/><path d="M10 38 L10 14" stroke="currentColor" stroke-width="0.6"/><path d="M18 38 L18 12" stroke="currentColor" stroke-width="0.6"/><path d="M24 38 L24 10" stroke="currentColor" stroke-width="0.8"/><path d="M30 38 L30 12" stroke="currentColor" stroke-width="0.6"/><path d="M38 38 L38 14" stroke="currentColor" stroke-width="0.6"/><path d="M8 14 Q24 6 40 14" stroke="currentColor" stroke-width="1" fill="none"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#08</span><span class="project-cat">minimal systems</span></div>
           <div class="project-title">The Fiber Bundle Structure of Agency</div>
           <div class="project-question">Can autonomy be defined as holonomy in a fiber bundle over behavior space?</div>
         </div>
 
-        <!-- #09 -->
         <div class="project-card reveal" data-cat="alife">
-          <div class="project-card-meta">
-            <span class="project-number">#09</span>
-            <span class="project-cat">artificial life</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><line x1="6" y1="14" x2="42" y2="14" stroke="currentColor" stroke-width="0.6"/><line x1="6" y1="34" x2="42" y2="34" stroke="currentColor" stroke-width="0.6"/><rect x="14" y="14" width="20" height="20" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.08"/><line x1="6" y1="24" x2="42" y2="24" stroke="currentColor" stroke-width="0.4" stroke-dasharray="1 2"/><circle cx="24" cy="24" r="2" fill="currentColor" opacity="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#09</span><span class="project-cat">artificial life</span></div>
           <div class="project-title">The Algorithmic Life Band</div>
           <div class="project-question">Do living entities occupy a specific band of Kolmogorov complexity?</div>
         </div>
 
-        <!-- #10 -->
         <div class="project-card reveal" data-cat="minimal">
-          <div class="project-card-meta">
-            <span class="project-number">#10</span>
-            <span class="project-cat">minimal systems</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="14" y="14" width="20" height="20" stroke="currentColor" stroke-width="0.9" fill="none"/><rect x="19" y="19" width="10" height="10" stroke="currentColor" stroke-width="0.7" fill="none"/><line x1="8" y1="8" x2="19" y2="19" stroke="currentColor" stroke-width="0.4"/><line x1="40" y1="40" x2="29" y2="29" stroke="currentColor" stroke-width="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#10</span><span class="project-cat">minimal systems</span></div>
           <div class="project-title">The Emergence of Stupidity</div>
           <div class="project-question">When you systematically scale down, which capabilities anomalously persist or even strengthen?</div>
         </div>
 
-        <!-- #11 -->
         <div class="project-card reveal" data-cat="metacognition">
-          <div class="project-card-meta">
-            <span class="project-number">#11</span>
-            <span class="project-cat">metacognition</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.3"/><line x1="24" y1="20" x2="12" y2="8" stroke="currentColor" stroke-width="1"/><line x1="24" y1="20" x2="36" y2="8" stroke="currentColor" stroke-width="1"/><line x1="24" y1="28" x2="12" y2="40" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2"/><line x1="24" y1="28" x2="36" y2="40" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2"/><circle cx="12" cy="8" r="2" stroke="currentColor" stroke-width="0.6" fill="none"/><circle cx="36" cy="8" r="2" stroke="currentColor" stroke-width="0.6" fill="none"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#11</span><span class="project-cat">metacognition</span></div>
           <div class="project-title">Prediction Error Geometry</div>
           <div class="project-question">Does the topology of internal representations limit the horizon of prediction?</div>
         </div>
 
-        <!-- #12 -->
         <div class="project-card reveal" data-cat="metacognition">
-          <div class="project-card-meta">
-            <span class="project-number">#12</span>
-            <span class="project-cat">metacognition</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><polygon points="24,6 42,38 6,38" stroke="currentColor" stroke-width="1.2" fill="none"/><polygon points="24,14 36,34 12,34" stroke="currentColor" stroke-width="0.8" fill="none"/><polygon points="24,20 30,30 18,30" stroke="currentColor" stroke-width="0.5" fill="none"/><circle cx="24" cy="28" r="2" fill="currentColor" opacity="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#12</span><span class="project-cat">metacognition</span></div>
           <div class="project-title">The Doomsday Probability Machine</div>
           <div class="project-question">Can a system detect the meta-signal that its own predictions are failing?</div>
         </div>
 
-        <!-- #13 -->
         <div class="project-card reveal" data-cat="metacognition">
-          <div class="project-card-meta">
-            <span class="project-number">#13</span>
-            <span class="project-cat">metacognition</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><path d="M24 6 A18 18 0 0 1 42 24" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M24 12 A12 12 0 0 1 36 24" stroke="currentColor" stroke-width="0.9" fill="none"/><path d="M24 18 A6 6 0 0 1 30 24" stroke="currentColor" stroke-width="0.6" fill="none"/><circle cx="24" cy="24" r="2" fill="currentColor" opacity="0.4"/><line x1="24" y1="24" x2="24" y2="42" stroke="currentColor" stroke-width="0.5"/><line x1="24" y1="24" x2="6" y2="24" stroke="currentColor" stroke-width="0.5"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#13</span><span class="project-cat">metacognition</span></div>
           <div class="project-title">A Computational Theory of Subjective Time</div>
           <div class="project-question">What is the relationship between information processing density and subjective time?</div>
         </div>
 
-        <!-- #14 -->
         <div class="project-card reveal" data-cat="consciousness">
-          <div class="project-card-meta">
-            <span class="project-number">#14</span>
-            <span class="project-cat">consciousness</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="18" cy="22" r="10" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.06"/><circle cx="30" cy="22" r="10" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.06"/><circle cx="24" cy="30" r="10" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.06"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#14</span><span class="project-cat">consciousness</span></div>
           <div class="project-title">Color Qualia as a Metacognitive Litmus Test</div>
           <div class="project-question">Can two agents with different internal color encodings discover that their experiences differ?</div>
         </div>
 
-        <!-- #15 -->
         <div class="project-card reveal" data-cat="minimal">
-          <div class="project-card-meta">
-            <span class="project-number">#15</span>
-            <span class="project-cat">minimal systems</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="8" y1="16" x2="24" y2="16" stroke="currentColor" stroke-width="0.6"/><line x1="24" y1="16" x2="24" y2="28" stroke="currentColor" stroke-width="0.6"/><line x1="24" y1="28" x2="40" y2="28" stroke="currentColor" stroke-width="0.6"/><line x1="16" y1="8" x2="16" y2="22" stroke="currentColor" stroke-width="0.6"/><line x1="16" y1="22" x2="32" y2="22" stroke="currentColor" stroke-width="0.6"/><line x1="32" y1="22" x2="32" y2="40" stroke="currentColor" stroke-width="0.6"/><circle cx="24" cy="24" r="2" fill="currentColor" opacity="0.3"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#15</span><span class="project-cat">minimal systems</span></div>
           <div class="project-title">Undecidable Environments</div>
           <div class="project-question">How does an agent survive in a world whose rules are provably unknowable?</div>
         </div>
 
-        <!-- #16 -->
         <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#16</span>
-            <span class="project-cat">collective</span>
-          </div>
-          <div class="project-title">The Lain Theorem</div>
-          <div class="project-question">When the physical and information layers decouple, how do the boundaries of a cognitive agent change?</div>
-        </div>
-
-        <!-- #17 -->
-        <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#17</span>
-            <span class="project-cat">collective</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="24" cy="32" r="8" stroke="currentColor" stroke-width="1" fill="none"/><path d="M18 23 L18 27" stroke="currentColor" stroke-width="0.8"/><path d="M30 23 L30 27" stroke="currentColor" stroke-width="0.8"/><line x1="24" y1="10" x2="24" y2="6" stroke="currentColor" stroke-width="0.6"/><line x1="24" y1="40" x2="24" y2="44" stroke="currentColor" stroke-width="0.6"/><path d="M16 14 L10 8" stroke="currentColor" stroke-width="0.5"/><path d="M32 36 L38 42" stroke="currentColor" stroke-width="0.5"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#17</span><span class="project-cat">collective</span></div>
           <div class="project-title">The Thermodynamic Cost of Digital Immortality</div>
           <div class="project-question">Can consciousness be losslessly migrated? Is topological loss inevitable?</div>
         </div>
 
-        <!-- #18 -->
         <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#18</span>
-            <span class="project-cat">collective</span>
-          </div>
-          <div class="project-title">Computational Theodicy</div>
-          <div class="project-question">What is the computational complexity of saving the world? When is it impossible even for God?</div>
-        </div>
-
-        <!-- #19 -->
-        <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#19</span>
-            <span class="project-cat">collective</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="15" y="15" width="18" height="18" stroke="currentColor" stroke-width="0.9" fill="none"/><rect x="20" y="20" width="8" height="8" stroke="currentColor" stroke-width="0.6" fill="currentColor" fill-opacity="0.1"/><line x1="10" y1="10" x2="20" y2="20" stroke="currentColor" stroke-width="0.4"/><line x1="38" y1="10" x2="28" y2="20" stroke="currentColor" stroke-width="0.4"/><line x1="10" y1="38" x2="20" y2="28" stroke="currentColor" stroke-width="0.4"/><line x1="38" y1="38" x2="28" y2="28" stroke="currentColor" stroke-width="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#19</span><span class="project-cat">collective</span></div>
           <div class="project-title">Maniac: Crossing Between Layers</div>
           <div class="project-question">What internal invariants let an agent maintain identity across nested simulations?</div>
         </div>
 
-        <!-- #20 -->
         <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#20</span>
-            <span class="project-cat">collective</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="4" stroke="currentColor" stroke-width="0.8" fill="currentColor" fill-opacity="0.15"/><circle cx="14" cy="30" r="4" stroke="currentColor" stroke-width="0.8" fill="currentColor" fill-opacity="0.15"/><circle cx="34" cy="30" r="4" stroke="currentColor" stroke-width="0.8" fill="currentColor" fill-opacity="0.15"/><circle cx="10" cy="18" r="3" stroke="currentColor" stroke-width="0.6" fill="none"/><circle cx="38" cy="18" r="3" stroke="currentColor" stroke-width="0.6" fill="none"/><circle cx="24" cy="38" r="3" stroke="currentColor" stroke-width="0.6" fill="none"/><line x1="24" y1="20" x2="14" y2="26" stroke="currentColor" stroke-width="0.5"/><line x1="24" y1="20" x2="34" y2="26" stroke="currentColor" stroke-width="0.5"/><line x1="14" y1="34" x2="34" y2="34" stroke="currentColor" stroke-width="0.5"/><line x1="12" y1="20" x2="14" y2="26" stroke="currentColor" stroke-width="0.4"/><line x1="36" y1="20" x2="34" y2="26" stroke="currentColor" stroke-width="0.4"/><line x1="14" y1="34" x2="24" y2="38" stroke="currentColor" stroke-width="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#20</span><span class="project-cat">collective</span></div>
           <div class="project-title">Phase Transitions of the Network God</div>
           <div class="project-question">Under what conditions does distributed consciousness unify, and when does it fragment?</div>
         </div>
 
-        <!-- #21 -->
         <div class="project-card reveal" data-cat="collective">
-          <div class="project-card-meta">
-            <span class="project-number">#21</span>
-            <span class="project-cat">collective</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><polygon points="24,6 32,20 16,20" stroke="currentColor" stroke-width="1" fill="none"/><polygon points="24,42 32,28 16,28" stroke="currentColor" stroke-width="1" fill="none"/><line x1="20" y1="20" x2="16" y2="28" stroke="currentColor" stroke-width="0.6"/><line x1="28" y1="20" x2="32" y2="28" stroke="currentColor" stroke-width="0.6"/><circle cx="24" cy="24" r="2" fill="currentColor" opacity="0.3"/><line x1="18" y1="24" x2="30" y2="24" stroke="currentColor" stroke-width="0.4" stroke-dasharray="1.5 1"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#21</span><span class="project-cat">collective</span></div>
           <div class="project-title">Simulated Millennia</div>
           <div class="project-question">When time is compressed, what information must be lost? How many generations does culture need?</div>
         </div>
 
-        <!-- #22 -->
         <div class="project-card reveal" data-cat="consciousness">
-          <div class="project-card-meta">
-            <span class="project-number">#22</span>
-            <span class="project-cat">consciousness</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><polygon points="20,8 20,40 6,40" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="20" y1="18" x2="42" y2="10" stroke="currentColor" stroke-width="0.8"/><line x1="20" y1="24" x2="42" y2="24" stroke="currentColor" stroke-width="0.8"/><line x1="20" y1="30" x2="42" y2="38" stroke="currentColor" stroke-width="0.8"/><circle cx="42" cy="10" r="1.5" fill="currentColor" opacity="0.4"/><circle cx="42" cy="24" r="1.5" fill="currentColor" opacity="0.4"/><circle cx="42" cy="38" r="1.5" fill="currentColor" opacity="0.4"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#22</span><span class="project-cat">consciousness</span></div>
           <div class="project-title">Qualia Spectrography</div>
           <div class="project-question">Do different survival pressures induce different Riemannian geometries in color space?</div>
         </div>
 
-        <!-- #23 -->
         <div class="project-card reveal" data-cat="consciousness">
-          <div class="project-card-meta">
-            <span class="project-number">#23</span>
-            <span class="project-cat">consciousness</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><polygon points="16,10 28,10 22,22" stroke="currentColor" stroke-width="1" fill="none"/><polygon points="20,26 32,26 26,38" stroke="currentColor" stroke-width="1" fill="none"/><rect x="8" y="18" width="8" height="4" stroke="currentColor" stroke-width="0.6" fill="currentColor" fill-opacity="0.1"/><rect x="32" y="32" width="8" height="4" stroke="currentColor" stroke-width="0.6" fill="currentColor" fill-opacity="0.1"/><line x1="22" y1="22" x2="20" y2="26" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1 1"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#23</span><span class="project-cat">consciousness</span></div>
           <div class="project-title">The Multiple Realizability Experiment</div>
           <div class="project-question">Does the same functional state produce the same internal geometry across radically different architectures?</div>
         </div>
 
-        <!-- #24 -->
         <div class="project-card reveal" data-cat="alife">
-          <div class="project-card-meta">
-            <span class="project-number">#24</span>
-            <span class="project-cat">artificial life</span>
-          </div>
+          <div class="card-sigil"><svg viewBox="0 0 48 48"><path d="M8 8 Q24 8 24 24 Q24 40 40 40" stroke="currentColor" stroke-width="1" fill="none"/><path d="M8 16 Q20 16 20 24 Q20 32 40 32" stroke="currentColor" stroke-width="0.7" fill="none"/><path d="M8 24 Q16 24 16 24 Q16 24 40 24" stroke="currentColor" stroke-width="0.5" fill="none"/><circle cx="24" cy="24" r="3" stroke="currentColor" stroke-width="0.8" fill="currentColor" fill-opacity="0.15"/><circle cx="16" cy="16" r="1.5" fill="currentColor" opacity="0.3"/><circle cx="32" cy="32" r="1.5" fill="currentColor" opacity="0.3"/></svg></div>
+          <div class="project-card-meta"><span class="project-number">#24</span><span class="project-cat">artificial life</span></div>
           <div class="project-title">Geometric Lenia</div>
           <div class="project-question">How does the geometry of space shape the life that emerges within it?</div>
         </div>

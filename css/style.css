@@ -328,6 +328,10 @@ em {
   position: relative;
 }
 
+.featured-paper + .featured-paper {
+  margin-top: 1.5rem;
+}
+
 .featured-meta {
   display: flex;
   gap: 0.75rem;

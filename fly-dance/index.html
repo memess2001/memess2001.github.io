@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一支舞</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@300;400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#0b0d12; --panel:#12161e; --panel2:#171c26; --line:#242b38;
+  --amber:#e8a33d; --amber-dim:#8a6425; --cyan:#5fd8d0; --cyan-dim:#2a6b68;
+  --dead:#39414f; --ink:#dde2ea; --mute:#7c8798; --faint:#525d6e;
+  --serif:"Noto Serif SC",Georgia,"Songti SC",serif;
+  --sans:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-weight:300;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+header{padding:52px 0 26px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,58px);margin:0;
+  letter-spacing:.06em;color:var(--ink);text-wrap:balance}
+.sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);
+  text-transform:uppercase;margin:0 0 14px}
+.lede{max-width:58ch;color:var(--mute);font-size:15px;margin:16px 0 0}
+.lede b{color:var(--ink);font-weight:400}
+
+.stage{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;margin:26px 0 0}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+
+.porthole{position:relative;background:#05070a;border:1px solid var(--line);border-radius:3px;
+  overflow:hidden;aspect-ratio:4/3;min-height:300px}
+.porthole canvas{display:block;width:100%;height:100%}
+.vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 84% 80% at 50% 48%,transparent 52%,rgba(6,9,14,.66) 100%)}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:linear-gradient(128deg,rgba(255,255,255,.055) 0%,transparent 26%,transparent 74%,rgba(255,255,255,.022) 100%)}
+.tag{position:absolute;left:12px;top:11px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.14em;color:var(--faint);pointer-events:none}
+.tag b{color:var(--amber);font-weight:500}
+.nowplay{position:absolute;right:12px;top:11px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;color:var(--cyan);pointer-events:none;text-align:right}
+
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px 15px}
+.card h3{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 11px;font-weight:500}
+#brain{display:block;width:100%;height:auto;background:#080a0e;border-radius:2px}
+.brainkey{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px;font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.brainkey i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:.5px}
+
+.mus{display:flex;flex-direction:column;gap:5px}
+.mrow{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.03em}
+.mtrack{height:6px;background:#1a2029;border-radius:1px;overflow:hidden;position:relative}
+.mtrack i{display:block;height:100%;width:0;background:var(--cyan);transition:width .09s linear}
+.mpk{position:absolute;top:-2px;width:2px;height:10px;background:var(--ink);opacity:0;
+  border-radius:1px;transition:left .09s linear,opacity .3s}
+.mrow.pow .mpk{background:var(--amber)}
+.mrow.pow i{background:var(--amber)}
+.mrow b{text-align:right;color:var(--faint);font-weight:400;font-variant-numeric:tabular-nums}
+.mrow.hit b{color:var(--amber)}
+.rows{display:flex;flex-direction:column;gap:7px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.row b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.row b.hot{color:var(--amber)}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--amber);transition:width .5s ease}
+
+.kb{margin:20px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:15px 16px 13px}
+.kbhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.kbhead h3{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--faint);margin:0;font-weight:500}
+.kbhead p{margin:0;font-size:12px;color:var(--mute)}
+.keys{display:flex;gap:2px;align-items:flex-end;height:74px}
+.key{flex:1 1 0;min-width:0;position:relative;background:var(--dead);border:0;padding:0;
+  border-radius:1px;cursor:pointer;transition:background .12s,transform .12s;height:34%}
+.key:hover{background:var(--cyan-dim)}
+.key.lit{background:var(--cyan)}
+.key.on{background:var(--amber);transform:scaleY(1.25);transform-origin:bottom}
+.key.mute{background:#1d2330;box-shadow:inset 0 0 0 1px #2b3342}
+.key.mute::after{content:"";position:absolute;left:50%;bottom:-7px;width:3px;height:3px;
+  margin-left:-1.5px;border-radius:50%;background:#59637a}
+.key.mute.on{background:#39414f;transform:none}
+.key:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.klabel{text-align:center;font-family:var(--mono);font-size:9px;color:var(--faint);
+  margin-top:8px;height:12px;letter-spacing:.06em}
+
+.ctl{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button.b{font-family:var(--mono);font-size:11px;letter-spacing:.09em;background:transparent;
+  color:var(--ink);border:1px solid var(--line);padding:8px 15px;border-radius:2px;cursor:pointer;
+  transition:border-color .15s,color .15s}
+button.b:hover{border-color:var(--cyan-dim);color:var(--cyan)}
+button.b.pri{border-color:var(--amber-dim);color:var(--amber)}
+button.b.pri:hover{border-color:var(--amber);background:rgba(232,163,61,.07)}
+button.b:disabled{opacity:.34;cursor:default}
+button.b:disabled:hover{border-color:var(--line);color:var(--ink)}
+button.b[aria-pressed=true]{background:rgba(95,216,208,.1);border-color:var(--cyan);color:var(--cyan)}
+button.b:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hint{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.05em}
+
+.reveal{border:0 solid var(--line);border-left-width:0;border-radius:3px;
+  background:linear-gradient(180deg,rgba(232,163,61,.05),transparent 70%);
+  max-height:0;overflow:hidden;padding:0 22px;margin:0;opacity:0;
+  transition:max-height .9s ease,opacity .8s,padding .6s,margin .6s;pointer-events:none}
+.reveal.show{max-height:340px;opacity:1;margin:22px 0 0;padding:20px 22px;pointer-events:auto;
+  border:1px solid var(--line);border-left:2px solid var(--amber-dim)}
+.reveal h2{font-family:var(--serif);font-weight:500;font-size:23px;margin:0 0 9px;letter-spacing:.04em}
+.reveal p{margin:0 0 12px;color:var(--mute);font-size:14px;max-width:62ch}
+.reveal p b{color:var(--amber);font-weight:400}
+
+section.note{margin:46px 0 0;border-top:1px solid var(--line);padding-top:26px}
+section.note h2{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 14px;letter-spacing:.05em}
+section.note p{color:var(--mute);font-size:14px;max-width:66ch;margin:0 0 13px}
+section.note p b{color:var(--ink);font-weight:400}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:11.5px;margin:6px 0 18px}
+.scroll{overflow-x:auto}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);color:var(--mute);white-space:nowrap}
+th{color:var(--faint);font-weight:500;letter-spacing:.09em;text-transform:uppercase;font-size:9.5px}
+td.n{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;padding-right:0}
+td.n em{font-style:normal;color:var(--amber)}
+.cite{font-family:var(--mono);font-size:10.5px;color:var(--faint);line-height:2;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="sub">MaleCNS v1.0 · 165,122 neurons · Shiu 2024 LIF</p>
+  <h1>一支舞</h1>
+  <p class="lede">给这只果蝇一首歌。声音被切成 <b>53 条</b>，最响的一条点亮一个嗅小球——那是它全部的嗅觉词汇。
+  十六万五千个神经元跑起来，下行神经元把命令送进腹神经索，<b>164 个运动神经元</b>让它动。
+  <br>再给它一首。再给它一首。<b>53 个键里有 43 个能让它动。</b></p>
+</header>
+
+<div class="stage">
+  <div class="porthole">
+    <canvas id="gl"></canvas>
+    <div class="vig"></div><div class="glare"></div>
+    <div class="tag">观察箱 · <b id="tagst">静默</b></div>
+    <div class="nowplay" id="np"></div>
+  </div>
+  <aside>
+    <div class="card">
+      <h3>神经活动 · 侧视</h3>
+      <canvas id="brain" width="620" height="330"></canvas>
+      <div class="brainkey">
+        <span><i style="background:#e8a33d"></i>嗅觉感受</span>
+        <span><i style="background:#5fd8d0"></i>投射</span>
+        <span><i style="background:#8aa0c8"></i>中央脑</span>
+        <span><i style="background:#c77dd8"></i>下行</span>
+        <span><i style="background:#7dc882"></i>腹神经索</span>
+        <span><i style="background:#ff8a6b"></i>运动</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>运动神经元 · 按肌肉分组 <span style="color:#3c4553">峰值脉冲 / 20 ms</span></h3>
+      <div class="mus" id="mus"></div>
+    </div>
+    <div class="card">
+      <h3>账本</h3>
+      <div class="rows">
+        <div class="row"><span>听过的歌</span><b id="nsong">0</b></div>
+        <div class="row"><span>它动了</span><b id="nmove">0</b></div>
+        <div class="row"><span>看到的舞</span><b id="ndance" class="hot">0</b></div>
+        <div class="row" style="display:block">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span>最不像的两支之间</span><b id="simv">—</b></div>
+          <div class="bar"><i id="simbar" style="width:0%"></i></div>
+        </div>
+        <div class="row"><span>这次的运动脉冲</span><b id="nmot">—</b></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="kb">
+  <div class="kbhead">
+    <h3>触角叶 · 53 个嗅小球</h3>
+    <p id="kbsub">按一个键，或者对它唱歌</p>
+  </div>
+  <div class="keys" id="keys"></div>
+  <div class="klabel" id="klabel">&nbsp;</div>
+  <div class="ctl">
+    <button class="b pri" id="mic">对它唱歌</button>
+    <button class="b" id="rand">随便挑一首</button>
+    <button class="b" id="resid" aria-pressed="false" disabled>减去共同成分</button>
+    <span class="hint" id="hint">麦克风不是必须的，键盘就够了</span>
+  </div>
+</div>
+
+<div class="reveal" id="reveal">
+  <h2 id="rvh">它听得见</h2>
+  <p id="rvp">把 53 个运动模式归一化，再减掉它们的均值：共同成分占 <b>98.0%</b> 的能量，剩下 <b>2.0%</b> 是残差。
+  这 2% 的两两相关中位数只有 <b>0.15</b>——它是可区分的。气味的身份一直在，
+  只是被这只果蝇自己的抽搐盖住了五十倍。</p>
+  <p id="rvq" style="color:var(--faint);font-size:13px">打开开关，舷窗里的身体改由那 2% 驱动。</p>
+</div>
+
+<section class="note">
+  <h2>量到的</h2>
+  <div class="scroll"><table>
+    <tr><th>测量</th><th style="text-align:right">值</th></tr>
+    <tr><td>不驱动时的全网脉冲</td><td class="n">0</td></tr>
+    <tr><td>驱动 DA1 的 204 个嗅觉感受神经元</td><td class="n">297,957 脉冲 · 7.04% 活跃 · 373 下行</td></tr>
+    <tr><td>只驱动 <em>1 个</em> 嗅觉感受神经元</td><td class="n"><em>1,772 个运动脉冲</em></td></tr>
+    <tr><td>53 个嗅小球里，能让它动的</td><td class="n">43</td></tr>
+    <tr><td>43 支舞里，彼此相关 &gt; 0.95 的一簇</td><td class="n"><em>41 支</em> &nbsp;中位 0.995</td></tr>
+    <tr><td>剩下两支：VA1v 与 VM6v</td><td class="n">与主簇相关 <em>0.72 / 0.73</em></td></tr>
+    <tr><td>第二支舞的翅膀下扑肌脉冲</td><td class="n">4 → <em>556</em> &nbsp;153×</td></tr>
+    <tr><td>第二支舞的左右不对称度</td><td class="n">0.009 &nbsp;<em>对称</em></td></tr>
+    <tr><td>每个条件都放电的运动神经元</td><td class="n">73 / 708 &nbsp;占脉冲 <em>96.0%</em></td></tr>
+    <tr><td>每个条件都放电的下行神经元</td><td class="n">140 / 1,314 &nbsp;占脉冲 96.7%</td></tr>
+    <tr><td>从不放电的运动神经元</td><td class="n">544 / 708</td></tr>
+    <tr><td>随机挑 204 个神经元驱动，与 DA1 气味的相关</td><td class="n"><em>0.765</em></td></tr>
+    <tr><td>驱动腿上的本体感受器，与 DA1 气味的相关</td><td class="n">0.902</td></tr>
+  </table></div>
+  <p>它没有音量旋钮。驱动幅度从 9 mV 加到 25 mV，响应几乎不变；把参与的嗅觉感受神经元
+  从 204 个减到 1 个，它照样动。碰它哪里都一样：随机挑 204 个神经元，
+  产生的动作和闻到气味的动作相关 0.765；捏它腿上的本体感受器，相关 0.902。
+  <b>它不是对气味没反应，是对任何东西的反应都差不多。</b></p>
+  <p>机制是一个核心：1,314 个下行神经元里有 <b>140 个在每一种条件下都放电</b>，
+  垄断了 96.7% 的下行脉冲；708 个运动神经元里有 73 个同样通吃，占 96.0%，
+  另外 544 个从不放电。那个核心就是那一支舞。</p>
+  <p>这些结论横跨每一种参数组合：入口用嗅觉感受神经元或投射神经元、突触强度 0.10 到 0.50、
+  驱动 1 到 204 个细胞、加不加脉冲频率适应、用 22,774 的子网或 165,122 的全脑、
+  取任何时间窗——相关都在 0.7 以上，多数在 0.96 以上。</p>
+
+  <h2>第二支舞不是求偶歌</h2>
+  <p>VA1v 的受体是 Or47b，果蝇的信息素受体之一，在文献里与求偶行为相连。
+  而求偶歌正是靠振翅发出的，所以"它在给谁唱歌"是个太顺手的解释。我去验了：
+  <b>果蝇的求偶歌是单侧振翅</b>，一次只抖一边翅膀。这里测到的左右不对称度是 <b>0.009</b>，
+  两边一模一样。所以这不是歌，是飞行动力肌的对称模式。<b>诱人的那个解释是错的。</b></p>
+
+  <h2>一条必须说清的边界</h2>
+  <p>这是对<b>模型</b>的测量，不是对连接组的测量。MaleCNS 的接线是真的，来自真实的电子显微镜重建。
+  把它变成"要么死、要么抽搐"的是模型：全网共用一个突触强度、没有噪声、没有神经调质、
+  没有突触短期可塑性、没有细胞类型特异的兴奋性。真果蝇闻到香蕉不会全身痉挛。
+  今年九月那一波"赛博果蝇"——打 Doom 的、玩 Minecraft 的、跳舞的——底下都是这个模型。</p>
+
+  <h2>我中途推翻的一个结论</h2>
+  <p>最早我直接往投射神经元里注电压，测到一道悬崖：突触强度 0.16 时 0.19% 的神经元活跃，0.17 时 13%，
+  中间是空的。我据此写下"没有中间态"。<b>那是假象。</b>钳住投射神经元等于绕过了触角叶局部神经元的侧向抑制，
+  也就是这个回路的增益控制。改从嗅觉感受神经元进以后悬崖就消失了，响应从 1.2% 平滑长到 7.0%。
+  渐变是有的——只是渐变的是同一支舞的音量。</p>
+
+  <h2>舷窗里的身体</h2>
+  <p>果蝇的姿态由运动神经元按真实解剖分组驱动：<b>DLMn</b> 是翅膀下扑的纵向肌，<b>DVMn</b> 是上扑的背腹肌，
+  <b>b2/b3/i1/i2/hg1–4/ps1</b> 是翅膀的操纵肌，<b>Tr/Ti/Fe</b> 分别是转节、胫节、腿节，
+  按 T1/T2/T3 三个胸神经节分成前中后三对腿，<b>MNnm</b> 是脖子，<b>MNad</b> 是腹部。
+  左右由胞体所在侧分开，83 个在左、81 个在右。翅膀真实拍频是 200 Hz，画不出来，
+  所以拍频取了可见的速度，<b>振幅和左右不对称来自数据</b>。</p>
+
+  <p class="cite">
+  数据　MaleCNS v1.0，Cell 2026-09-01，DOI 10.1016/j.cell.2026.08.015，CC-BY<br>
+  模型　Shiu et al. 2024 Nature 泄漏积分发放：V_rest −52 mV，V_th −45 mV，τ_m 20 ms，τ_syn 5 ms，不应期 2.2 ms，dt 0.5 ms<br>
+  网络　全部 165,122 个 Traced 神经元，weight ≥ 5 的 6,235,682 条边，脑 + 腹神经索<br>
+  入口　2,639 个嗅觉感受神经元，按 type 前缀归入 53 个嗅小球，气味 500 ms，记录 800 ms<br>
+  舷窗里回放的是 w_syn = 0.15 的那一组，53 × 40 个时间箱 × 1,232 个被记录的神经元
+  </p>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="dance.js"></script>
+<script src="fly.js"></script>
